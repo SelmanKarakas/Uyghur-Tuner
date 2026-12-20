@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 106 48">
+<defs>
+<g id="gem" stroke="#ab7546" stroke-width="1.2">
+<path d="M0-13 13 0 0 13-13 0Z" fill="#40271a"/>
+<path d="M0-11 11 0 0 11-11 0Z" fill="#fff4d7" stroke="none"/>
+<path d="M0-8 3.4-4.6 0-1.2-3.4-4.6ZM0 8 3.4 4.6 0 1.2-3.4 4.6ZM8 0 4.6 3.4 1.2 0 4.6-3.4ZM-8 0-4.6 3.4-1.2 0-4.6-3.4Z" fill="#422d1e" stroke="none"/>
+</g>
+</defs>
+<path d="M0 24L31 21 34 24 31 27ZM106 24L75 21 72 24 75 27Z" fill="#b98450"/>
+<path d="M30 24H76" stroke="#bf9059"/>
+<use href="#gem" transform="translate(53 24)"/>
+<use href="#gem" transform="translate(33 24) scale(.46)"/>
+<use href="#gem" transform="translate(73 24) scale(.46)"/>
+</svg>
