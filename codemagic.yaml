@@ -1,0 +1,43 @@
+workflows:
+  ios-testflight:
+    name: Uyghur Tuner iOS TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+
+    integrations:
+      app_store_connect: Duttarim-Codemagic
+
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.shohretnur.Uyghur-Tuner
+
+      vars:
+        XCODE_PROJECT: "UyghurTuner.xcodeproj"
+        XCODE_SCHEME: "UyghurTuner"
+
+      xcode: latest
+
+    scripts:
+      - name: Set up App Store code signing
+        script: xcode-project use-profiles
+
+      - name: Set unique build number
+        script: |
+          sed -i '' "s/CURRENT_PROJECT_VERSION = [^;]*;/CURRENT_PROJECT_VERSION = $BUILD_NUMBER;/g" "$CM_BUILD_DIR/$XCODE_PROJECT/project.pbxproj"
+
+      - name: Build signed IPA
+        script: |
+          xcode-project build-ipa \
+            --project "$CM_BUILD_DIR/$XCODE_PROJECT" \
+            --scheme "$XCODE_SCHEME"
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
+        submit_to_app_store: false
